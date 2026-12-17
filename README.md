@@ -2,6 +2,20 @@
 
 CLI and Python API for reading, writing, editing, and generating [Serum 2](https://xferrecords.com/products/serum) presets.
 
+## Turn one bass preset into eight variations
+
+![Eight variations generated from a test preset, showing the filter type, cutoff, resonance, drive and unison settings for each file.](docs/serum2gen.gif)
+
+The animation visualises CLI output from a test preset. To try it with your own sound, install the CLI below and run this command from the folder containing your `Bass.SerumPreset`.
+
+```bash
+serum2 generate Bass.SerumPreset -n 8 -i 0.35 -p Bass -s 42 -o Takes
+```
+
+Open the files in `Takes` in Serum 2. The original stays untouched. Use a new output folder for each batch to avoid overwriting earlier variations.
+
+## Features
+
 - Reverse-engineered Serum 2 `.SerumPreset` binary format (XferJson + CBOR + Zstandard)
 - Full read/write cycle with byte-level fidelity
 - 30+ CLI commands for every aspect of preset manipulation
@@ -15,14 +29,18 @@ CLI and Python API for reading, writing, editing, and generating [Serum 2](https
 
 ## Install
 
+Use Python 3.11 or newer in a virtual environment.
+
 ```bash
+git clone https://github.com/dougwithseismic/serum2gen.git
+cd serum2gen
 pip install -e .
 
 # For ML/VAE features (optional):
 pip install -e ".[ml]"
 ```
 
-Requires Python 3.11+. Dependencies: `cbor2`, `click`, `zstandard`. ML features additionally require `torch` and `numpy`.
+Dependencies: `cbor2`, `click`, `zstandard`. ML features additionally require `torch` and `numpy`.
 
 ## Quick start
 
